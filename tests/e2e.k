@@ -13,5 +13,11 @@ fn main() {
     let bad = ml_metrics::confusion_matrix(bad_y[..], yp2[..]);
     assert(!bad.ok && bad.rc == 2);
     assert(ml_metrics::metrics_diagnostic(bad.rc) == "labels must be binary (0 or 1)");
+
+    let y1 = [1];
+    let b1 = ml_metrics::confusion_matrix(yt[..], y1[..]);
+    assert(!b1.ok && b1.rc == 1);
+    assert(ml_metrics::metrics_diagnostic(0) == "ok");
+    assert(ml_metrics::metrics_diagnostic(1) == "invalid or mismatched label vectors");
     print("E2E OK");
 }
