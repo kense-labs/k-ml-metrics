@@ -1,7 +1,7 @@
 namespace ml_metrics;
 
 import std;
-import .internal.core;
+import .internal.ml_metrics_core;
 
 struct MetricsReport {
     ok:        bool = false,
@@ -37,8 +37,8 @@ fn confusion_matrix(y_true: const i64[:], y_pred: const i64[:]) -> MetricsReport
         else { out.fn_cnt += 1; }
     }
     out.accuracy = ((out.tp + out.tn) * 1.0) / (n * 1.0);
-    out.precision = core::safe_div(out.tp * 1.0, (out.tp + out.fp) * 1.0);
-    out.recall = core::safe_div(out.tp * 1.0, (out.tp + out.fn_cnt) * 1.0);
-    out.f1 = core::safe_div(2.0 * out.precision * out.recall, out.precision + out.recall);
+    out.precision = ml_metrics_core::safe_div(out.tp * 1.0, (out.tp + out.fp) * 1.0);
+    out.recall = ml_metrics_core::safe_div(out.tp * 1.0, (out.tp + out.fn_cnt) * 1.0);
+    out.f1 = ml_metrics_core::safe_div(2.0 * out.precision * out.recall, out.precision + out.recall);
     return out;
 }

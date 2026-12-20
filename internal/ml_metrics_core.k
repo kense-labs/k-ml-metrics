@@ -1,4 +1,4 @@
-namespace core;
+namespace ml_metrics_core;
 
 import std;
 
