@@ -1,6 +1,6 @@
 # k-ml-metrics
 
-K1698 · 预测质量指标 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1698 · 预测质量指标 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 二分类混淆矩阵（TP/FP/TN/FN）与准确率、精确率、召回率、F1 指标计算器，校验二值标签并保持计数守恒。
 
@@ -11,7 +11,7 @@ K1698 · 预测质量指标 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import ml_metrics;`：
 
 ```sh
-k add kense-labs/k-ml-metrics --version "^0.1.0"
+k add kense-labs/k-ml-metrics --version "^0.1.1"
 k lock
 k audit
 ```
