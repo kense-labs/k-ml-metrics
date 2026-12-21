@@ -16,13 +16,13 @@ struct MetricsReport {
     f1:        f64  = 0.0,
 }
 
-fn metrics_diagnostic(rc: i64) -> const u8[:] {
+inline fn metrics_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid or mismatched label vectors"; }
     return "labels must be binary (0 or 1)";
 }
 
-fn confusion_matrix(y_true: const i64[:], y_pred: const i64[:]) -> MetricsReport {
+inline fn confusion_matrix(y_true: const i64[:], y_pred: const i64[:]) -> MetricsReport {
     let n = y_true.len;
     if n < 1 || y_pred.len != n {
         return MetricsReport { ok: false, rc: 1, .. };
